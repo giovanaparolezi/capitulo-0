@@ -1,0 +1,298 @@
+/* Fonte global */
+* {
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Variáveis */
+html {
+  --body-color: #EAF0EE;
+  --header-color: #F0127A;
+  --header-button: #342F89;
+  --color-weekdays: #292A61;
+  --box-shadow: rgba(0, 0, 0, 0.1);
+  --hover: #FAFAE8;
+  --current-day: #FFCC00;
+  --event-color: #F0127A;
+  --modal-event: #E8F4FA;
+  --color-day: white;
+  --weekend-color: #FFF5F9;
+}
+
+/* Ícones */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+/* Corpo */
+body {
+  display: flex;
+  justify-content: center;
+  margin: 50px 0;
+  background-color: var(--body-color);
+  color: #333;
+}
+
+/* Botões */
+button {
+  width: auto;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 2px 5px var(--box-shadow);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Cabeçalho */
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  color: var(--header-color);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* Botões do header */
+#header button {
+  background-color: var(--header-button);
+  margin-left: 8px;
+}
+
+/* Container principal */
+#container {
+  width: 100%;
+  max-width: 800px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+  padding: 20px;
+}
+
+/* Dias da semana */
+#weekdays {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-weekdays);
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#weekdays div {
+  flex: 1;
+  padding: 10px;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* Calendário */
+#calendar {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* Dias */
+.day {
+  width: 100px;
+  height: 100px;
+  margin: 5px;
+  padding: 12px 10px;
+  background-color: var(--color-day);
+  box-shadow: 0 2px 4px var(--box-shadow);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+}
+
+.day.weekend {
+  background-color: var(--weekend-color);
+}
+
+.day:hover {
+  background-color: var(--hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.day.current {
+  background-color: var(--current-day);
+  border: 2px solid var(--header-color);
+  font-weight: bold;
+}
+
+.day-number {
+  font-size: 18px;
+  font-weight: 600;
+  align-self: flex-end;
+}
+
+.day.has-event::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--event-color);
+  border-radius: 50%;
+}
+
+/* Eventos */
+.event {
+  font-size: 11px;
+  background-color: var(--event-color);
+  color: white;
+  border-radius: 6px;
+  padding: 4px 6px;
+  margin-top: 4px;
+  max-height: 40px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.event i {
+  font-size: 10px;
+}
+
+
+
+/* Padding days (dias vazios) */
+.padding {
+  background-color: var(--body-color) !important;
+  box-shadow: none !important;
+  cursor: default;
+}
+
+/* Modais */
+#newEventModal, #deleteEventModal {
+  position: absolute;
+  display: none;
+  z-index: 20;
+  padding: 30px;
+  background-color: white;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  border-radius: 16px;
+  width: 350px;
+  top: 100px;
+  left: calc(50% - 175px);
+    margin-bottom: 30px;
+}
+
+#eventTitleInput {
+  padding: 12px;
+  width: 100%;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+#eventTitleInput.error {
+  border: 2px solid red;
+}
+
+#eventText {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+#modalBackDrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.5);
+  backdrop-filter: blur(3px);
+}
+
+/* Botões do modal */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+#cancelButton, #deleteButton {
+  background-color: var(--header-color);
+ 
+}
+
+#saveButton, #closeButton {
+  background-color: var(--header-button);
+    margin-bottom: 10px;
+}
+
+/* Cards Container */
+#cardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 220px;
+  margin-top: 20px;
+}
+
+.custom-card {
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  font-size: 14px;
+  background-color: var(--header-button);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.custom-card i {
+  font-size: 16px;
+}
+
+.custom-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .day {
+    width: calc(14.28% - 10px);
+    height: 80px;
+    margin: 5px;
+  }
+  
+  #container {
+    padding: 10px;
+  }
+  
+  #header {
+    font-size: 20px;
+    padding: 15px 10px;
+  }
+  
+  #weekdays div {
+    font-size: 10px;
+    padding: 5px;
+  }
+}

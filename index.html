@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Capítulo Zero</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- Fontes e Ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+ <link rel="stylesheet" href="style.css">
+
+ <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+</head>
+
+<body>
+
+  <!-- Navbar mobile -->
+  <nav class="mobile-navbar navbar navbar-light d-md-none">
+    <div class="container-fluid">
+      <button class="btn btn-menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+        <i class="bi bi-book" style="font-size: 1.5rem;"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menu offcanvas para mobile -->
+  <div class="offcanvas offcanvas-start custom-offcanvas" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="menu list-unstyled">
+        <li>
+          <a href="index.html" class="d-flex align-items-center">
+            <i class="bi bi-house-door-fill me-2"></i> HOME
+          </a>
+        </li>
+        <li>
+          <a href="fuvest_secao.html" class="d-flex align-items-center">
+            <i class="bi bi-journal-text me-2"></i> FUVEST
+          </a>
+        </li>
+        <li>
+          <a href="calendario.html" class="d-flex align-items-center">
+            <i class="bi bi-calendar-week me-2"></i> CALENDÁRIO
+          </a>
+        </li>
+        <li>
+          <a href="clube.html" class="d-flex align-items-center">
+            <i class="bi bi-people-fill me-2"></i> CLUBE
+          </a>
+        </li>
+        <li>
+          <a href="filtro/filtro/index.html" class="d-flex align-items-center">
+            <i class="bi bi-patch-question-fill me-2"></i> QUESTÕES
+          </a>
+        </li>
+        <li>
+          <a href="login.html" class="d-flex align-items-center">
+            <i class="bi bi-box-arrow-in-right me-2"></i> LOGIN
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Layout principal -->
+  <div class="main-container">
+    <!-- Sidebar para desktop -->
+    <aside class="sidebar d-none d-md-flex flex-column">
+      <ul class="menu list-unstyled">
+        <li>
+          <a href="index.html" class="d-flex align-items-center">
+            <i class="bi bi-house-door-fill me-2"></i> HOME
+          </a>
+        </li>
+        <li>
+          <a href="fuvest_secao.html" class="d-flex align-items-center">
+            <i class="bi bi-journal-text me-2"></i> FUVEST
+          </a>
+        </li>
+        <li>
+          <a href="calendario.html" class="d-flex align-items-center">
+            <i class="bi bi-calendar-week me-2"></i> CALENDÁRIO
+          </a>
+        </li>
+        <li>
+          <a href="clube.html" class="d-flex align-items-center">
+            <i class="bi bi-people-fill me-2"></i> CLUBE
+          </a>
+        </li>
+        <li>
+          <a href="filtro/filtro/index.html" class="d-flex align-items-center">
+            <i class="bi bi-patch-question-fill me-2"></i> QUESTÕES
+          </a>
+        </li>
+        <li>
+          <a href="login.html" class="d-flex align-items-center">
+            <i class="bi bi-box-arrow-in-right me-2"></i> LOGIN
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Conteúdo principal -->
+    <main class="content">
+      <section class="hero-section">
+        <img src="img/logo.png" alt="Logo Capítulo Zero" class="logo">
+        <h1 class="titulo">O ponto de partida<br>para sua aprovação.</h1>
+        <div class="btns">
+          <button class="btn btn-livros"><i class="bi bi-journal-bookmark-fill me-2"></i> Explorar livros</button>
+          <button class="btn btn-questoes"><i class="bi bi-patch-question-fill me-2"></i> Faça questões</button>
+        </div>
+        <img src="img/aluna.png" alt="Estudante" class="hero-image d-none d-md-block">
+      </section>
+
+      <div class="wave-footer">
+        <div class="search-bar">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Pesquise o título ou autores">
+        </div>
+      </div>
+
+      <!-- Seção Vestibulares e Autores -->
+      <section class="content-section">
+        <h2 class="section-title">Navegue por Vestibular</h2>
+        <div class="grid vestibulares">
+          <a href="#" class="card" >
+            <div class="circle"><img src="img/fuvest.png" alt="Fuvest"></div>
+            <div class="label">FUVEST</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/unicamp.png" alt="UNICAMP"></div>
+            <div class="label">UNICAMP</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/uerj.png" alt="UERJ"></div>
+            <div class="label">UERJ</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/ufsc.png" alt="UFSC"></div>
+            <div class="label">UFSC</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/ufgrs.png" alt="UFRGS"></div>
+            <div class="label">UFRGS</div>
+          </a>
+        </div>
+
+        <h2 class="section-title autores-title">Navegue por Autores</h2>
+        <div class="grid autores">
+          <a href="#" class="card">
+            <div class="circle"><img src="img/nisia.jpg" alt="Nísia Floresta"></div>
+            <div class="label">Nísia Floresta</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/narcisa.jpg" alt="Narcisa Amália"></div>
+            <div class="label">Narcisa Amália</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/julia.jpg" alt="Julia Lopes"></div>
+            <div class="label">Julia Lopes</div>
+          </a>
+          <a href="#" class="card">
+            <div class="circle"><img src="img/sophia.jpg" alt="Sophia de Mello"></div>
+            <div class="label">Sophia de Mello</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Seção de Depoimentos -->
+      <div class="container-t">
+        <div class="testimonial">
+          <div class="testimonial-content">
+            <h2>O Impacto Transformador</h2>
+            <p>
+              "Graças à plataforma consegui otimizar meu tempo de estudo e entender profundamente as obras cobradas nas
+              provas. Isso me ajudou a me concentrar no que realmente importava para o meu desempenho. Hoje, sou estudante
+              de Medicina, e tenho certeza de que o uso da plataforma foi uma das chaves para minha aprovação!"
+            </p>
+            <div class="testimonial-author">Maria Luísa - Santa Catarina</div>
+          </div>
+          <div class="testimonial-image">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80"
+              alt="Estudante universitária sorrindo">
+          </div>
+        </div>
+
+        <div class="quote">
+          <p>
+            O sucesso nasce do querer, da determinação e persistência em se chegar a um objetivo.
+            Mesmo não atingindo o alvo, quem busca e vence obstáculos, no mínimo fará coisas admiráveis.
+          </p>
+          <div class="quote-author">
+            José de Alencar <i class="fas fa-quote-right"></i>
+          </div>
+        </div>
+
+        <button class="btn-t" id="cta-button">
+          Quero minha transformação <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <img src="img/logo-footer.png" alt="Capítulo Zero" class="footer-logo">
+      <p class="footer-slogan">O ponto de partida para sua aprovação.</p>
+    </div>
+    
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4 class="footer-title">Navegação</h4>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="fuvest_secao.html">Fuvest</a></li>
+          <li><a href="calendario.html">Calendário</a></li>
+          <li><a href="clube.html">Clube</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4 class="footer-title">Recursos</h4>
+        <ul class="footer-list">
+          <li><a href="questoes.html">Questões</a></li>
+          <li><a href="#">Livros</a></li>
+          <li><a href="#">Autores</a></li>
+          <li><a href="#">Vestibulares</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4 class="footer-title">Contato</h4>
+        <ul class="footer-list">
+          <li><a href="mailto:contato@capitulozero.com.br">contato@capitulozero.com.br</a></li>
+          <li><a href="tel:+5511999999999">(11) 99999-9999</a></li>
+        </ul>
+        <div class="social-links">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2024 Capítulo Zero. Todos os direitos reservados.</p>
+    <div class="legal-links">
+      <a href="#">Termos de uso</a>
+      <span>•</span>
+      <a href="#">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+
+  <!-- AOS Script -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true
+    });
+  </script>
+</body>
+
+</html>

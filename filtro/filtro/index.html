@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filtro de Questões</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ecf0ef;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .filtro-container {
+      background-color: white;
+      border-radius: 16px;
+      padding: 30px 40px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .filtro-header {
+      background-color: #f8bbd0;
+      padding: 16px 24px;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      font-weight: bold;
+      font-size: 22px;
+      color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: -30px -40px 30px -40px;
+    }
+
+    .filtros {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .filtros>div:nth-child(3) {
+      grid-column: span 2;
+    }
+
+    .filtros label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .filtros select {
+      width: 100%;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background-color: #ecf0ef;
+      font-size: 16px;
+      appearance: none;
+    }
+
+    .buscar-btn {
+      display: flex;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .buscar-btn button {
+      background-color: #f50078;
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .filtro-header img,
+    .buscar-btn img {
+      vertical-align: middle;
+    }
+
+    @media (max-width: 768px) {
+      .filtros {
+        grid-template-columns: 1fr;
+      }
+
+      .filtros>div:nth-child(3) {
+        grid-column: span 1;
+      }
+
+      .filtro-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .buscar-btn button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .filtro-container {
+        padding: 20px;
+        margin: 0;
+      }
+
+      .filtro-header {
+        font-size: 18px;
+        padding: 12px 16px;
+        margin: -20px -20px 20px -20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="filtro-container">
+    <div class="filtro-header">
+      <img src="img/filtro.png" alt="Filtro" width="20" height="20">
+      Filtrar questões
+    </div>
+
+    <div class="filtros">
+      <div>
+        <label for="obra">Obra</label>
+        <select id="obra">
+          <option value="">Selecione</option>
+          <option value="Opúsculo humanitário">Opúsculo humanitário</option>
+          <option value="Nebulosas">Nebulosas</option>
+          <option value="Memórias de Martha">Memórias de Martha</option>
+          <option value="O Cristo Cigano">O Cristo Cigano</option>
+          <option value="Balada de amor ao vento">Balada de amor ao vento</option>
+          <option value="A visão das plantas">A visão das plantas </option>
+          <option value="Vidas secas">Vidas secas</option>
+          <option value="Grande sertão: veredas">Grande sertão: veredas</option>
+        </select>
+      </div>
+      <div>
+        <label for="banca">Banca</label>
+        <select id="banca">
+          <option value="">Selecione</option>
+          <option value="Fuvest">Fuvest</option>
+        </select>
+      </div>
+      <div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="">Selecione</option>
+          <option value="Interpretativas">Interpretativas</option>
+          <option value="Analíticas">Analíticas</option>
+          <option value="Fatuais">Fatuais</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="buscar-btn">
+      <button onclick="buscarQuestoes()">
+        <img src="img/procurar.png" alt="Buscar" width="18" height="18">
+        Buscar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function buscarQuestoes() {
+      const obra = document.getElementById("obra").value;
+      const banca = document.getElementById("banca").value;
+      const tipo = document.getElementById("tipo").value;
+
+      const queryParams = new URLSearchParams({
+        obra,
+        banca,
+        tipo
+      });
+
+      window.location.href = `questoes.html?${queryParams.toString()}`;
+    }
+  </script>
+
+</body>
+
+</html>
